@@ -1,17 +1,19 @@
-# Welcome to MkDocs
+# 动态规划
 
-For full documentation visit [mkdocs.org](https://www.mkdocs.org).
+_Last updated: {{ page.git_revision_date }}_  
 
-## Commands
+## 问题描述
+给定一个序列，求最大子段和。
 
-* `mkdocs new [dir-name]` - Create a new project.
-* `mkdocs serve` - Start the live-reloading docs server.
-* `mkdocs build` - Build the documentation site.
-* `mkdocs -h` - Print help message and exit.
+## 思路
+- 定义 dp[i] 为以 i 结尾的最大子段和
+- 状态转移：dp[i] = max(dp[i-1]+a[i], a[i])
 
-## Project layout
-
-    mkdocs.yml    # The configuration file.
-    docs/
-        index.md  # The documentation homepage.
-        ...       # Other markdown pages, images and other files.
+``` mermaid
+graph LR
+  A[Start] --> B{Error?};
+  B -->|Yes| C[Hmm...];
+  C --> D[Debug];
+  D --> B;
+  B ---->|No| E[Yay!];
+```
